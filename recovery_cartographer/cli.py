@@ -79,6 +79,10 @@ def _write(text: str) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        configure = getattr(stream, "reconfigure", None)
+        if configure is not None:
+            configure(encoding="utf-8", newline="\n")
     parser = _parser()
     try:
         args = parser.parse_args(argv)

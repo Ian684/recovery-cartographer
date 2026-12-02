@@ -1008,7 +1008,7 @@ class AcceptanceTests(unittest.TestCase):
             for value in ("ubuntu-latest", "windows-latest", "macos-latest", "3.10", "3.13", "unittest", "compileall", "verify_immutable.py"):
                 self.assertIn(value, workflow)
         elif n == 240:
-            report = (ROOT / "docs/IMPLEMENTATION_REPORT.md").read_text()
+            report = (ROOT / "docs/IMPLEMENTATION_REPORT.md").read_text(encoding="utf-8")
             self.assertIn("A001–A240", report)
             self.assertIn("test_a001", report)
 
