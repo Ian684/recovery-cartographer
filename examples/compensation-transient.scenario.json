@@ -1,0 +1,42 @@
+{
+  "id": "compensation-transient",
+  "max_crashes": 1,
+  "rules": [
+    {
+      "id": "net-once",
+      "op": "eq",
+      "terms": [
+        {
+          "coefficient": 1,
+          "field": "net",
+          "step": "charge"
+        }
+      ],
+      "value": 1,
+      "when": "terminal"
+    },
+    {
+      "id": "net-limit",
+      "op": "le",
+      "terms": [
+        {
+          "coefficient": 1,
+          "field": "net",
+          "step": "charge"
+        }
+      ],
+      "value": 1,
+      "when": "always"
+    }
+  ],
+  "schema_version": 1,
+  "steps": [
+    {
+      "depends_on": [],
+      "id": "charge",
+      "label": "Charge",
+      "protocol": "compensate"
+    }
+  ],
+  "title": "Compensation Transient"
+}

@@ -1,0 +1,42 @@
+{
+  "id": "compensation-history",
+  "max_crashes": 1,
+  "rules": [
+    {
+      "id": "at-most-once",
+      "op": "le",
+      "terms": [
+        {
+          "coefficient": 1,
+          "field": "applied",
+          "step": "charge"
+        }
+      ],
+      "value": 1,
+      "when": "always"
+    },
+    {
+      "id": "net-once",
+      "op": "eq",
+      "terms": [
+        {
+          "coefficient": 1,
+          "field": "net",
+          "step": "charge"
+        }
+      ],
+      "value": 1,
+      "when": "terminal"
+    }
+  ],
+  "schema_version": 1,
+  "steps": [
+    {
+      "depends_on": [],
+      "id": "charge",
+      "label": "Charge",
+      "protocol": "compensate"
+    }
+  ],
+  "title": "Compensation History"
+}

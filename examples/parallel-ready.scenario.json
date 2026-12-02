@@ -1,0 +1,70 @@
+{
+  "id": "parallel-ready",
+  "max_crashes": 1,
+  "rules": [
+    {
+      "id": "a-once",
+      "op": "eq",
+      "terms": [
+        {
+          "coefficient": 1,
+          "field": "net",
+          "step": "a"
+        }
+      ],
+      "value": 1,
+      "when": "terminal"
+    },
+    {
+      "id": "b-once",
+      "op": "eq",
+      "terms": [
+        {
+          "coefficient": 1,
+          "field": "net",
+          "step": "b"
+        }
+      ],
+      "value": 1,
+      "when": "terminal"
+    },
+    {
+      "id": "join-once",
+      "op": "eq",
+      "terms": [
+        {
+          "coefficient": 1,
+          "field": "net",
+          "step": "join"
+        }
+      ],
+      "value": 1,
+      "when": "terminal"
+    }
+  ],
+  "schema_version": 1,
+  "steps": [
+    {
+      "depends_on": [],
+      "id": "a",
+      "label": "A",
+      "protocol": "dedup"
+    },
+    {
+      "depends_on": [],
+      "id": "b",
+      "label": "B",
+      "protocol": "atomic"
+    },
+    {
+      "depends_on": [
+        "a",
+        "b"
+      ],
+      "id": "join",
+      "label": "Join",
+      "protocol": "dedup"
+    }
+  ],
+  "title": "Parallel Ready"
+}

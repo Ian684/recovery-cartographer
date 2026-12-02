@@ -1,0 +1,1350 @@
+{
+  "checkout-chain": {
+    "complete": true,
+    "deadlocks": 0,
+    "edges": 42,
+    "first_deadlock": null,
+    "first_terminal": {
+      "actions": [
+        {
+          "kind": "start",
+          "step": "order"
+        },
+        {
+          "kind": "atomic_commit",
+          "step": "order"
+        },
+        {
+          "kind": "finish",
+          "step": "order"
+        },
+        {
+          "kind": "start",
+          "step": "charge"
+        },
+        {
+          "kind": "effect",
+          "step": "charge"
+        },
+        {
+          "kind": "checkpoint",
+          "step": "charge"
+        },
+        {
+          "kind": "finish",
+          "step": "charge"
+        },
+        {
+          "kind": "start",
+          "step": "notify"
+        },
+        {
+          "kind": "effect",
+          "step": "notify"
+        },
+        {
+          "kind": "checkpoint",
+          "step": "notify"
+        },
+        {
+          "kind": "finish",
+          "step": "notify"
+        }
+      ],
+      "final_state": {
+        "active": null,
+        "applied": {
+          "charge": 1,
+          "notify": 1,
+          "order": 1
+        },
+        "crashes": 0,
+        "done": [
+          "charge",
+          "notify",
+          "order"
+        ],
+        "phase": "idle",
+        "reversed": {
+          "charge": 0,
+          "notify": 0,
+          "order": 0
+        }
+      },
+      "scenario": "checkout-chain",
+      "scenario_digest": "7b34193685e136b580b131ceb4eedf95a230d6bad94a5dfb86d752fbf5fb6e20",
+      "schema_version": 1
+    },
+    "limit": null,
+    "limits": {
+      "edges": 200000,
+      "states": 50000
+    },
+    "max_crashes": 1,
+    "max_depth": 15,
+    "mode": "audit",
+    "rules": [
+      {
+        "id": "charge-once",
+        "violating_states": 0,
+        "when": "terminal",
+        "witness": null
+      },
+      {
+        "id": "notice-once",
+        "violating_states": 3,
+        "when": "always",
+        "witness": {
+          "actions": [
+            {
+              "kind": "start",
+              "step": "order"
+            },
+            {
+              "kind": "atomic_commit",
+              "step": "order"
+            },
+            {
+              "kind": "finish",
+              "step": "order"
+            },
+            {
+              "kind": "start",
+              "step": "charge"
+            },
+            {
+              "kind": "effect",
+              "step": "charge"
+            },
+            {
+              "kind": "checkpoint",
+              "step": "charge"
+            },
+            {
+              "kind": "finish",
+              "step": "charge"
+            },
+            {
+              "kind": "start",
+              "step": "notify"
+            },
+            {
+              "kind": "effect",
+              "step": "notify"
+            },
+            {
+              "kind": "crash",
+              "step": "notify"
+            },
+            {
+              "kind": "restart",
+              "step": null
+            },
+            {
+              "kind": "start",
+              "step": "notify"
+            },
+            {
+              "kind": "effect",
+              "step": "notify"
+            }
+          ],
+          "final_state": {
+            "active": "notify",
+            "applied": {
+              "charge": 1,
+              "notify": 2,
+              "order": 1
+            },
+            "crashes": 1,
+            "done": [
+              "charge",
+              "order"
+            ],
+            "phase": "effected",
+            "reversed": {
+              "charge": 0,
+              "notify": 0,
+              "order": 0
+            }
+          },
+          "scenario": "checkout-chain",
+          "scenario_digest": "7b34193685e136b580b131ceb4eedf95a230d6bad94a5dfb86d752fbf5fb6e20",
+          "schema_version": 1
+        }
+      }
+    ],
+    "scenario": "checkout-chain",
+    "scenario_digest": "7b34193685e136b580b131ceb4eedf95a230d6bad94a5dfb86d752fbf5fb6e20",
+    "schema_version": 1,
+    "states": 37,
+    "terminal_violations": 1,
+    "terminals": 3,
+    "verdict": "unsafe"
+  },
+  "compensation-history": {
+    "complete": true,
+    "deadlocks": 0,
+    "edges": 22,
+    "first_deadlock": null,
+    "first_terminal": {
+      "actions": [
+        {
+          "kind": "start",
+          "step": "charge"
+        },
+        {
+          "kind": "effect",
+          "step": "charge"
+        },
+        {
+          "kind": "compensate",
+          "step": "charge"
+        },
+        {
+          "kind": "checkpoint",
+          "step": "charge"
+        },
+        {
+          "kind": "finish",
+          "step": "charge"
+        }
+      ],
+      "final_state": {
+        "active": null,
+        "applied": {
+          "charge": 1
+        },
+        "crashes": 0,
+        "done": [
+          "charge"
+        ],
+        "phase": "idle",
+        "reversed": {
+          "charge": 0
+        }
+      },
+      "scenario": "compensation-history",
+      "scenario_digest": "430ec2bf1ba6e8610bd4b6923d8e534e6a9d2f46a856836f84b5611cd3915a4f",
+      "schema_version": 1
+    },
+    "limit": null,
+    "limits": {
+      "edges": 200000,
+      "states": 50000
+    },
+    "max_crashes": 1,
+    "max_depth": 9,
+    "mode": "audit",
+    "rules": [
+      {
+        "id": "at-most-once",
+        "violating_states": 4,
+        "when": "always",
+        "witness": {
+          "actions": [
+            {
+              "kind": "start",
+              "step": "charge"
+            },
+            {
+              "kind": "effect",
+              "step": "charge"
+            },
+            {
+              "kind": "crash",
+              "step": "charge"
+            },
+            {
+              "kind": "restart",
+              "step": null
+            },
+            {
+              "kind": "start",
+              "step": "charge"
+            },
+            {
+              "kind": "effect",
+              "step": "charge"
+            }
+          ],
+          "final_state": {
+            "active": "charge",
+            "applied": {
+              "charge": 2
+            },
+            "crashes": 1,
+            "done": [],
+            "phase": "effected",
+            "reversed": {
+              "charge": 0
+            }
+          },
+          "scenario": "compensation-history",
+          "scenario_digest": "430ec2bf1ba6e8610bd4b6923d8e534e6a9d2f46a856836f84b5611cd3915a4f",
+          "schema_version": 1
+        }
+      },
+      {
+        "id": "net-once",
+        "violating_states": 0,
+        "when": "terminal",
+        "witness": null
+      }
+    ],
+    "scenario": "compensation-history",
+    "scenario_digest": "430ec2bf1ba6e8610bd4b6923d8e534e6a9d2f46a856836f84b5611cd3915a4f",
+    "schema_version": 1,
+    "states": 21,
+    "terminal_violations": 1,
+    "terminals": 3,
+    "verdict": "unsafe"
+  },
+  "compensation-net-only": {
+    "complete": true,
+    "deadlocks": 0,
+    "edges": 22,
+    "first_deadlock": null,
+    "first_terminal": {
+      "actions": [
+        {
+          "kind": "start",
+          "step": "charge"
+        },
+        {
+          "kind": "effect",
+          "step": "charge"
+        },
+        {
+          "kind": "compensate",
+          "step": "charge"
+        },
+        {
+          "kind": "checkpoint",
+          "step": "charge"
+        },
+        {
+          "kind": "finish",
+          "step": "charge"
+        }
+      ],
+      "final_state": {
+        "active": null,
+        "applied": {
+          "charge": 1
+        },
+        "crashes": 0,
+        "done": [
+          "charge"
+        ],
+        "phase": "idle",
+        "reversed": {
+          "charge": 0
+        }
+      },
+      "scenario": "compensation-net-only",
+      "scenario_digest": "d00b30f658cff3e4813310114a3955250c1dd1ded57311a1b1a61538475dd4c8",
+      "schema_version": 1
+    },
+    "limit": null,
+    "limits": {
+      "edges": 200000,
+      "states": 50000
+    },
+    "max_crashes": 1,
+    "max_depth": 9,
+    "mode": "audit",
+    "rules": [
+      {
+        "id": "net-once",
+        "violating_states": 0,
+        "when": "terminal",
+        "witness": null
+      }
+    ],
+    "scenario": "compensation-net-only",
+    "scenario_digest": "d00b30f658cff3e4813310114a3955250c1dd1ded57311a1b1a61538475dd4c8",
+    "schema_version": 1,
+    "states": 21,
+    "terminal_violations": 0,
+    "terminals": 3,
+    "verdict": "safe"
+  },
+  "compensation-transient": {
+    "complete": true,
+    "deadlocks": 0,
+    "edges": 22,
+    "first_deadlock": null,
+    "first_terminal": {
+      "actions": [
+        {
+          "kind": "start",
+          "step": "charge"
+        },
+        {
+          "kind": "effect",
+          "step": "charge"
+        },
+        {
+          "kind": "compensate",
+          "step": "charge"
+        },
+        {
+          "kind": "checkpoint",
+          "step": "charge"
+        },
+        {
+          "kind": "finish",
+          "step": "charge"
+        }
+      ],
+      "final_state": {
+        "active": null,
+        "applied": {
+          "charge": 1
+        },
+        "crashes": 0,
+        "done": [
+          "charge"
+        ],
+        "phase": "idle",
+        "reversed": {
+          "charge": 0
+        }
+      },
+      "scenario": "compensation-transient",
+      "scenario_digest": "7472d13b05d13d0c1c50050ce483e87585cc1e701e2a8f2ef0d6668d3a319830",
+      "schema_version": 1
+    },
+    "limit": null,
+    "limits": {
+      "edges": 200000,
+      "states": 50000
+    },
+    "max_crashes": 1,
+    "max_depth": 9,
+    "mode": "audit",
+    "rules": [
+      {
+        "id": "net-limit",
+        "violating_states": 1,
+        "when": "always",
+        "witness": {
+          "actions": [
+            {
+              "kind": "start",
+              "step": "charge"
+            },
+            {
+              "kind": "effect",
+              "step": "charge"
+            },
+            {
+              "kind": "crash",
+              "step": "charge"
+            },
+            {
+              "kind": "restart",
+              "step": null
+            },
+            {
+              "kind": "start",
+              "step": "charge"
+            },
+            {
+              "kind": "effect",
+              "step": "charge"
+            }
+          ],
+          "final_state": {
+            "active": "charge",
+            "applied": {
+              "charge": 2
+            },
+            "crashes": 1,
+            "done": [],
+            "phase": "effected",
+            "reversed": {
+              "charge": 0
+            }
+          },
+          "scenario": "compensation-transient",
+          "scenario_digest": "7472d13b05d13d0c1c50050ce483e87585cc1e701e2a8f2ef0d6668d3a319830",
+          "schema_version": 1
+        }
+      },
+      {
+        "id": "net-once",
+        "violating_states": 0,
+        "when": "terminal",
+        "witness": null
+      }
+    ],
+    "scenario": "compensation-transient",
+    "scenario_digest": "7472d13b05d13d0c1c50050ce483e87585cc1e701e2a8f2ef0d6668d3a319830",
+    "schema_version": 1,
+    "states": 21,
+    "terminal_violations": 0,
+    "terminals": 3,
+    "verdict": "unsafe"
+  },
+  "duplicate-charge": {
+    "complete": true,
+    "deadlocks": 0,
+    "edges": 18,
+    "first_deadlock": null,
+    "first_terminal": {
+      "actions": [
+        {
+          "kind": "start",
+          "step": "charge"
+        },
+        {
+          "kind": "effect",
+          "step": "charge"
+        },
+        {
+          "kind": "checkpoint",
+          "step": "charge"
+        },
+        {
+          "kind": "finish",
+          "step": "charge"
+        }
+      ],
+      "final_state": {
+        "active": null,
+        "applied": {
+          "charge": 1
+        },
+        "crashes": 0,
+        "done": [
+          "charge"
+        ],
+        "phase": "idle",
+        "reversed": {
+          "charge": 0
+        }
+      },
+      "scenario": "duplicate-charge",
+      "scenario_digest": "2f83aa4e9aa2f7d2643c329e8741313bf145cd2d1e0936f205071cd19da05719",
+      "schema_version": 1
+    },
+    "limit": null,
+    "limits": {
+      "edges": 200000,
+      "states": 50000
+    },
+    "max_crashes": 1,
+    "max_depth": 8,
+    "mode": "audit",
+    "rules": [
+      {
+        "id": "at-most-once",
+        "violating_states": 3,
+        "when": "always",
+        "witness": {
+          "actions": [
+            {
+              "kind": "start",
+              "step": "charge"
+            },
+            {
+              "kind": "effect",
+              "step": "charge"
+            },
+            {
+              "kind": "crash",
+              "step": "charge"
+            },
+            {
+              "kind": "restart",
+              "step": null
+            },
+            {
+              "kind": "start",
+              "step": "charge"
+            },
+            {
+              "kind": "effect",
+              "step": "charge"
+            }
+          ],
+          "final_state": {
+            "active": "charge",
+            "applied": {
+              "charge": 2
+            },
+            "crashes": 1,
+            "done": [],
+            "phase": "effected",
+            "reversed": {
+              "charge": 0
+            }
+          },
+          "scenario": "duplicate-charge",
+          "scenario_digest": "2f83aa4e9aa2f7d2643c329e8741313bf145cd2d1e0936f205071cd19da05719",
+          "schema_version": 1
+        }
+      },
+      {
+        "id": "net-once",
+        "violating_states": 1,
+        "when": "terminal",
+        "witness": {
+          "actions": [
+            {
+              "kind": "start",
+              "step": "charge"
+            },
+            {
+              "kind": "effect",
+              "step": "charge"
+            },
+            {
+              "kind": "crash",
+              "step": "charge"
+            },
+            {
+              "kind": "restart",
+              "step": null
+            },
+            {
+              "kind": "start",
+              "step": "charge"
+            },
+            {
+              "kind": "effect",
+              "step": "charge"
+            },
+            {
+              "kind": "checkpoint",
+              "step": "charge"
+            },
+            {
+              "kind": "finish",
+              "step": "charge"
+            }
+          ],
+          "final_state": {
+            "active": null,
+            "applied": {
+              "charge": 2
+            },
+            "crashes": 1,
+            "done": [
+              "charge"
+            ],
+            "phase": "idle",
+            "reversed": {
+              "charge": 0
+            }
+          },
+          "scenario": "duplicate-charge",
+          "scenario_digest": "2f83aa4e9aa2f7d2643c329e8741313bf145cd2d1e0936f205071cd19da05719",
+          "schema_version": 1
+        }
+      }
+    ],
+    "scenario": "duplicate-charge",
+    "scenario_digest": "2f83aa4e9aa2f7d2643c329e8741313bf145cd2d1e0936f205071cd19da05719",
+    "schema_version": 1,
+    "states": 18,
+    "terminal_violations": 1,
+    "terminals": 3,
+    "verdict": "unsafe"
+  },
+  "initial-violation": {
+    "complete": true,
+    "deadlocks": 0,
+    "edges": 10,
+    "first_deadlock": null,
+    "first_terminal": {
+      "actions": [
+        {
+          "kind": "start",
+          "step": "a"
+        },
+        {
+          "kind": "atomic_commit",
+          "step": "a"
+        },
+        {
+          "kind": "finish",
+          "step": "a"
+        }
+      ],
+      "final_state": {
+        "active": null,
+        "applied": {
+          "a": 1
+        },
+        "crashes": 0,
+        "done": [
+          "a"
+        ],
+        "phase": "idle",
+        "reversed": {
+          "a": 0
+        }
+      },
+      "scenario": "initial-violation",
+      "scenario_digest": "d64b6d13744a20a8a579f6981ed1ba43f9e2a5b192c4447a2b329d054c9e7f21",
+      "schema_version": 1
+    },
+    "limit": null,
+    "limits": {
+      "edges": 200000,
+      "states": 50000
+    },
+    "max_crashes": 1,
+    "max_depth": 5,
+    "mode": "audit",
+    "rules": [
+      {
+        "id": "impossible-initial",
+        "violating_states": 5,
+        "when": "always",
+        "witness": {
+          "actions": [],
+          "final_state": {
+            "active": null,
+            "applied": {
+              "a": 0
+            },
+            "crashes": 0,
+            "done": [],
+            "phase": "idle",
+            "reversed": {
+              "a": 0
+            }
+          },
+          "scenario": "initial-violation",
+          "scenario_digest": "d64b6d13744a20a8a579f6981ed1ba43f9e2a5b192c4447a2b329d054c9e7f21",
+          "schema_version": 1
+        }
+      }
+    ],
+    "scenario": "initial-violation",
+    "scenario_digest": "d64b6d13744a20a8a579f6981ed1ba43f9e2a5b192c4447a2b329d054c9e7f21",
+    "schema_version": 1,
+    "states": 10,
+    "terminal_violations": 0,
+    "terminals": 2,
+    "verdict": "unsafe"
+  },
+  "missing-effect": {
+    "complete": true,
+    "deadlocks": 0,
+    "edges": 14,
+    "first_deadlock": null,
+    "first_terminal": {
+      "actions": [
+        {
+          "kind": "start",
+          "step": "charge"
+        },
+        {
+          "kind": "checkpoint",
+          "step": "charge"
+        },
+        {
+          "kind": "effect",
+          "step": "charge"
+        },
+        {
+          "kind": "finish",
+          "step": "charge"
+        }
+      ],
+      "final_state": {
+        "active": null,
+        "applied": {
+          "charge": 1
+        },
+        "crashes": 0,
+        "done": [
+          "charge"
+        ],
+        "phase": "idle",
+        "reversed": {
+          "charge": 0
+        }
+      },
+      "scenario": "missing-effect",
+      "scenario_digest": "9db811d39a0eb782cb7a8d5a5cc1fc3c061d769b2146fbfa570b224937541d65",
+      "schema_version": 1
+    },
+    "limit": null,
+    "limits": {
+      "edges": 200000,
+      "states": 50000
+    },
+    "max_crashes": 1,
+    "max_depth": 6,
+    "mode": "audit",
+    "rules": [
+      {
+        "id": "at-most-once",
+        "violating_states": 0,
+        "when": "always",
+        "witness": null
+      },
+      {
+        "id": "net-once",
+        "violating_states": 1,
+        "when": "terminal",
+        "witness": {
+          "actions": [
+            {
+              "kind": "start",
+              "step": "charge"
+            },
+            {
+              "kind": "checkpoint",
+              "step": "charge"
+            },
+            {
+              "kind": "crash",
+              "step": "charge"
+            },
+            {
+              "kind": "restart",
+              "step": null
+            }
+          ],
+          "final_state": {
+            "active": null,
+            "applied": {
+              "charge": 0
+            },
+            "crashes": 1,
+            "done": [
+              "charge"
+            ],
+            "phase": "idle",
+            "reversed": {
+              "charge": 0
+            }
+          },
+          "scenario": "missing-effect",
+          "scenario_digest": "9db811d39a0eb782cb7a8d5a5cc1fc3c061d769b2146fbfa570b224937541d65",
+          "schema_version": 1
+        }
+      }
+    ],
+    "scenario": "missing-effect",
+    "scenario_digest": "9db811d39a0eb782cb7a8d5a5cc1fc3c061d769b2146fbfa570b224937541d65",
+    "schema_version": 1,
+    "states": 14,
+    "terminal_violations": 1,
+    "terminals": 3,
+    "verdict": "unsafe"
+  },
+  "no-crash-control": {
+    "complete": true,
+    "deadlocks": 0,
+    "edges": 4,
+    "first_deadlock": null,
+    "first_terminal": {
+      "actions": [
+        {
+          "kind": "start",
+          "step": "charge"
+        },
+        {
+          "kind": "effect",
+          "step": "charge"
+        },
+        {
+          "kind": "checkpoint",
+          "step": "charge"
+        },
+        {
+          "kind": "finish",
+          "step": "charge"
+        }
+      ],
+      "final_state": {
+        "active": null,
+        "applied": {
+          "charge": 1
+        },
+        "crashes": 0,
+        "done": [
+          "charge"
+        ],
+        "phase": "idle",
+        "reversed": {
+          "charge": 0
+        }
+      },
+      "scenario": "no-crash-control",
+      "scenario_digest": "8a0354bccf9dff06bf451b5bc703e66abef2b672c41081f8770e3da3f57c5527",
+      "schema_version": 1
+    },
+    "limit": null,
+    "limits": {
+      "edges": 200000,
+      "states": 50000
+    },
+    "max_crashes": 0,
+    "max_depth": 4,
+    "mode": "audit",
+    "rules": [
+      {
+        "id": "at-most-once",
+        "violating_states": 0,
+        "when": "always",
+        "witness": null
+      },
+      {
+        "id": "net-once",
+        "violating_states": 0,
+        "when": "terminal",
+        "witness": null
+      }
+    ],
+    "scenario": "no-crash-control",
+    "scenario_digest": "8a0354bccf9dff06bf451b5bc703e66abef2b672c41081f8770e3da3f57c5527",
+    "schema_version": 1,
+    "states": 5,
+    "terminal_violations": 0,
+    "terminals": 1,
+    "verdict": "safe"
+  },
+  "parallel-ready": {
+    "complete": true,
+    "deadlocks": 0,
+    "edges": 66,
+    "first_deadlock": null,
+    "first_terminal": {
+      "actions": [
+        {
+          "kind": "start",
+          "step": "a"
+        },
+        {
+          "kind": "effect",
+          "step": "a"
+        },
+        {
+          "kind": "checkpoint",
+          "step": "a"
+        },
+        {
+          "kind": "finish",
+          "step": "a"
+        },
+        {
+          "kind": "start",
+          "step": "b"
+        },
+        {
+          "kind": "atomic_commit",
+          "step": "b"
+        },
+        {
+          "kind": "finish",
+          "step": "b"
+        },
+        {
+          "kind": "start",
+          "step": "join"
+        },
+        {
+          "kind": "effect",
+          "step": "join"
+        },
+        {
+          "kind": "checkpoint",
+          "step": "join"
+        },
+        {
+          "kind": "finish",
+          "step": "join"
+        }
+      ],
+      "final_state": {
+        "active": null,
+        "applied": {
+          "a": 1,
+          "b": 1,
+          "join": 1
+        },
+        "crashes": 0,
+        "done": [
+          "a",
+          "b",
+          "join"
+        ],
+        "phase": "idle",
+        "reversed": {
+          "a": 0,
+          "b": 0,
+          "join": 0
+        }
+      },
+      "scenario": "parallel-ready",
+      "scenario_digest": "5576ffac3dd7d7788d038183502954a6d768575e6b3cc90ceb3aa83257bc7296",
+      "schema_version": 1
+    },
+    "limit": null,
+    "limits": {
+      "edges": 200000,
+      "states": 50000
+    },
+    "max_crashes": 1,
+    "max_depth": 12,
+    "mode": "audit",
+    "rules": [
+      {
+        "id": "a-once",
+        "violating_states": 0,
+        "when": "terminal",
+        "witness": null
+      },
+      {
+        "id": "b-once",
+        "violating_states": 0,
+        "when": "terminal",
+        "witness": null
+      },
+      {
+        "id": "join-once",
+        "violating_states": 0,
+        "when": "terminal",
+        "witness": null
+      }
+    ],
+    "scenario": "parallel-ready",
+    "scenario_digest": "5576ffac3dd7d7788d038183502954a6d768575e6b3cc90ceb3aa83257bc7296",
+    "schema_version": 1,
+    "states": 52,
+    "terminal_violations": 0,
+    "terminals": 2,
+    "verdict": "safe"
+  },
+  "shared-transaction": {
+    "complete": true,
+    "deadlocks": 0,
+    "edges": 10,
+    "first_deadlock": null,
+    "first_terminal": {
+      "actions": [
+        {
+          "kind": "start",
+          "step": "charge"
+        },
+        {
+          "kind": "atomic_commit",
+          "step": "charge"
+        },
+        {
+          "kind": "finish",
+          "step": "charge"
+        }
+      ],
+      "final_state": {
+        "active": null,
+        "applied": {
+          "charge": 1
+        },
+        "crashes": 0,
+        "done": [
+          "charge"
+        ],
+        "phase": "idle",
+        "reversed": {
+          "charge": 0
+        }
+      },
+      "scenario": "shared-transaction",
+      "scenario_digest": "fce967956cddceb0ab6a5a4ff59e3f35fcadfb81ba0513eaff7c1967f1be8ec9",
+      "schema_version": 1
+    },
+    "limit": null,
+    "limits": {
+      "edges": 200000,
+      "states": 50000
+    },
+    "max_crashes": 1,
+    "max_depth": 5,
+    "mode": "audit",
+    "rules": [
+      {
+        "id": "at-most-once",
+        "violating_states": 0,
+        "when": "always",
+        "witness": null
+      },
+      {
+        "id": "net-once",
+        "violating_states": 0,
+        "when": "terminal",
+        "witness": null
+      }
+    ],
+    "scenario": "shared-transaction",
+    "scenario_digest": "fce967956cddceb0ab6a5a4ff59e3f35fcadfb81ba0513eaff7c1967f1be8ec9",
+    "schema_version": 1,
+    "states": 10,
+    "terminal_violations": 0,
+    "terminals": 2,
+    "verdict": "safe"
+  },
+  "stable-key": {
+    "complete": true,
+    "deadlocks": 0,
+    "edges": 16,
+    "first_deadlock": null,
+    "first_terminal": {
+      "actions": [
+        {
+          "kind": "start",
+          "step": "charge"
+        },
+        {
+          "kind": "effect",
+          "step": "charge"
+        },
+        {
+          "kind": "checkpoint",
+          "step": "charge"
+        },
+        {
+          "kind": "finish",
+          "step": "charge"
+        }
+      ],
+      "final_state": {
+        "active": null,
+        "applied": {
+          "charge": 1
+        },
+        "crashes": 0,
+        "done": [
+          "charge"
+        ],
+        "phase": "idle",
+        "reversed": {
+          "charge": 0
+        }
+      },
+      "scenario": "stable-key",
+      "scenario_digest": "c3e8e90422c46c64f10d143f2016015800f13899fd7a58e8e303ba6eb5cd9d1a",
+      "schema_version": 1
+    },
+    "limit": null,
+    "limits": {
+      "edges": 200000,
+      "states": 50000
+    },
+    "max_crashes": 1,
+    "max_depth": 6,
+    "mode": "audit",
+    "rules": [
+      {
+        "id": "at-most-once",
+        "violating_states": 0,
+        "when": "always",
+        "witness": null
+      },
+      {
+        "id": "net-once",
+        "violating_states": 0,
+        "when": "terminal",
+        "witness": null
+      }
+    ],
+    "scenario": "stable-key",
+    "scenario_digest": "c3e8e90422c46c64f10d143f2016015800f13899fd7a58e8e303ba6eb5cd9d1a",
+    "schema_version": 1,
+    "states": 15,
+    "terminal_violations": 0,
+    "terminals": 2,
+    "verdict": "safe"
+  },
+  "two-crashes": {
+    "complete": true,
+    "deadlocks": 0,
+    "edges": 41,
+    "first_deadlock": null,
+    "first_terminal": {
+      "actions": [
+        {
+          "kind": "start",
+          "step": "charge"
+        },
+        {
+          "kind": "effect",
+          "step": "charge"
+        },
+        {
+          "kind": "checkpoint",
+          "step": "charge"
+        },
+        {
+          "kind": "finish",
+          "step": "charge"
+        }
+      ],
+      "final_state": {
+        "active": null,
+        "applied": {
+          "charge": 1
+        },
+        "crashes": 0,
+        "done": [
+          "charge"
+        ],
+        "phase": "idle",
+        "reversed": {
+          "charge": 0
+        }
+      },
+      "scenario": "two-crashes",
+      "scenario_digest": "eb2e7b7a04184d0c9664a0e0a6f70cdcb1447aec6232839a6a140a48bf7ca7ab",
+      "schema_version": 1
+    },
+    "limit": null,
+    "limits": {
+      "edges": 200000,
+      "states": 50000
+    },
+    "max_crashes": 2,
+    "max_depth": 12,
+    "mode": "audit",
+    "rules": [
+      {
+        "id": "at-most-twice",
+        "violating_states": 3,
+        "when": "always",
+        "witness": {
+          "actions": [
+            {
+              "kind": "start",
+              "step": "charge"
+            },
+            {
+              "kind": "effect",
+              "step": "charge"
+            },
+            {
+              "kind": "crash",
+              "step": "charge"
+            },
+            {
+              "kind": "restart",
+              "step": null
+            },
+            {
+              "kind": "start",
+              "step": "charge"
+            },
+            {
+              "kind": "effect",
+              "step": "charge"
+            },
+            {
+              "kind": "crash",
+              "step": "charge"
+            },
+            {
+              "kind": "restart",
+              "step": null
+            },
+            {
+              "kind": "start",
+              "step": "charge"
+            },
+            {
+              "kind": "effect",
+              "step": "charge"
+            }
+          ],
+          "final_state": {
+            "active": "charge",
+            "applied": {
+              "charge": 3
+            },
+            "crashes": 2,
+            "done": [],
+            "phase": "effected",
+            "reversed": {
+              "charge": 0
+            }
+          },
+          "scenario": "two-crashes",
+          "scenario_digest": "eb2e7b7a04184d0c9664a0e0a6f70cdcb1447aec6232839a6a140a48bf7ca7ab",
+          "schema_version": 1
+        }
+      },
+      {
+        "id": "net-once",
+        "violating_states": 3,
+        "when": "terminal",
+        "witness": {
+          "actions": [
+            {
+              "kind": "start",
+              "step": "charge"
+            },
+            {
+              "kind": "effect",
+              "step": "charge"
+            },
+            {
+              "kind": "crash",
+              "step": "charge"
+            },
+            {
+              "kind": "restart",
+              "step": null
+            },
+            {
+              "kind": "start",
+              "step": "charge"
+            },
+            {
+              "kind": "effect",
+              "step": "charge"
+            },
+            {
+              "kind": "checkpoint",
+              "step": "charge"
+            },
+            {
+              "kind": "finish",
+              "step": "charge"
+            }
+          ],
+          "final_state": {
+            "active": null,
+            "applied": {
+              "charge": 2
+            },
+            "crashes": 1,
+            "done": [
+              "charge"
+            ],
+            "phase": "idle",
+            "reversed": {
+              "charge": 0
+            }
+          },
+          "scenario": "two-crashes",
+          "scenario_digest": "eb2e7b7a04184d0c9664a0e0a6f70cdcb1447aec6232839a6a140a48bf7ca7ab",
+          "schema_version": 1
+        }
+      }
+    ],
+    "scenario": "two-crashes",
+    "scenario_digest": "eb2e7b7a04184d0c9664a0e0a6f70cdcb1447aec6232839a6a140a48bf7ca7ab",
+    "schema_version": 1,
+    "states": 38,
+    "terminal_violations": 3,
+    "terminals": 6,
+    "verdict": "unsafe"
+  }
+}

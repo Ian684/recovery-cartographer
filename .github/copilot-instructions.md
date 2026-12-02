@@ -1,0 +1,2 @@
+# Copilot instructions
+Read root AGENTS.md completely, then docs/SPEC.md and docs/ACCEPTANCE.md. They are authoritative. Preserve immutable fixtures and manifest. Work in one branch and one PR, no merge/tag/release. Prioritize correctness and deliverability, not code size or token spend. Never access other repositories, local user devices, secrets, or external services. Complete hosted tests where permissions allow and report real blockers. Do not claim a simulated crash is actual SQLite/process evidence.

@@ -1,0 +1,29 @@
+{
+  "id": "initial-violation",
+  "max_crashes": 1,
+  "rules": [
+    {
+      "id": "impossible-initial",
+      "op": "eq",
+      "terms": [
+        {
+          "coefficient": 1,
+          "field": "done",
+          "step": "a"
+        }
+      ],
+      "value": 1,
+      "when": "always"
+    }
+  ],
+  "schema_version": 1,
+  "steps": [
+    {
+      "depends_on": [],
+      "id": "a",
+      "label": "A",
+      "protocol": "atomic"
+    }
+  ],
+  "title": "Initial Violation"
+}
