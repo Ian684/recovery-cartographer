@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recovery Cartographer Studio</title>
+<style>
+body{font:16px system-ui,sans-serif;max-width:72rem;margin:auto;padding:1rem;color:#17202a}
+header,.panel{border:1px solid #ccd3da;border-radius:.5rem;padding:1rem;margin:1rem 0}
+.controls{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}button,select,input{font:inherit;padding:.45rem}
+table{border-collapse:collapse;width:100%;margin:.5rem 0}th,td{border:1px solid #ccd3da;padding:.4rem;text-align:left}
+@media(max-width:40rem){body{padding:.5rem}table{font-size:.9rem}}
+</style></head><body>
+<header><h1 id="title"></h1><p id="summary"></p><p id="status" role="status"></p></header>
+<section class="panel" aria-labelledby="workflow-heading"><h2 id="workflow-heading">Workflow</h2>
+<ol id="workflow"></ol><p id="dependencies"></p></section>
+<section class="panel" aria-labelledby="rules-heading"><h2 id="rules-heading">Invariant checks</h2><ul id="rules"></ul></section>
+<section class="panel" aria-labelledby="witness-heading"><h2 id="witness-heading">Counterexample and witness explorer</h2>
+<label for="witness">Select witness</label> <select id="witness"></select>
+<div class="controls"><button id="previous" type="button">Previous</button><button id="next" type="button">Next</button>
+<button id="reset" type="button">Reset</button><label for="position">Step</label>
+<input id="position" type="range" min="0" max="0" value="0"></div>
+<p id="action"></p><p id="frame-status"></p><table><caption>Durable step state</caption>
+<thead><tr><th scope="col">Step</th><th scope="col">Done</th><th scope="col">Applied</th><th scope="col">Reversed</th><th scope="col">Net</th></tr></thead>
+<tbody id="steps"></tbody></table></section>
+<script id="payload" type="application/json">{"audit":{"complete":true,"deadlocks":0,"edges":18,"first_deadlock":null,"first_terminal":{"actions":[{"kind":"start","step":"charge"},{"kind":"effect","step":"charge"},{"kind":"checkpoint","step":"charge"},{"kind":"finish","step":"charge"}],"final_state":{"active":null,"applied":{"charge":1},"crashes":0,"done":["charge"],"phase":"idle","reversed":{"charge":0}},"scenario":"duplicate-charge","scenario_digest":"2f83aa4e9aa2f7d2643c329e8741313bf145cd2d1e0936f205071cd19da05719","schema_version":1},"limit":null,"limits":{"edges":200000,"states":50000},"max_crashes":1,"max_depth":8,"mode":"audit","rules":[{"id":"at-most-once","violating_states":3,"when":"always","witness":{"actions":[{"kind":"start","step":"charge"},{"kind":"effect","step":"charge"},{"kind":"crash","step":"charge"},{"kind":"restart","step":null},{"kind":"start","step":"charge"},{"kind":"effect","step":"charge"}],"final_state":{"active":"charge","applied":{"charge":2},"crashes":1,"done":[],"phase":"effected","reversed":{"charge":0}},"scenario":"duplicate-charge","scenario_digest":"2f83aa4e9aa2f7d2643c329e8741313bf145cd2d1e0936f205071cd19da05719","schema_version":1}},{"id":"net-once","violating_states":1,"when":"terminal","witness":{"actions":[{"kind":"start","step":"charge"},{"kind":"effect","step":"charge"},{"kind":"crash","step":"charge"},{"kind":"restart","step":null},{"kind":"start","step":"charge"},{"kind":"effect","step":"charge"},{"kind":"checkpoint","step":"charge"},{"kind":"finish","step":"charge"}],"final_state":{"active":null,"applied":{"charge":2},"crashes":1,"done":["charge"],"phase":"idle","reversed":{"charge":0}},"scenario":"duplicate-charge","scenario_digest":"2f83aa4e9aa2f7d2643c329e8741313bf145cd2d1e0936f205071cd19da05719","schema_version":1}}],"scenario":"duplicate-charge","scenario_digest":"2f83aa4e9aa2f7d2643c329e8741313bf145cd2d1e0936f205071cd19da05719","schema_version":1,"states":18,"terminal_violations":1,"terminals":3,"verdict":"unsafe"},"scenario":{"id":"duplicate-charge","max_crashes":1,"rules":[{"id":"at-most-once","op":"le","terms":[{"coefficient":1,"field":"applied","step":"charge"}],"value":1,"when":"always"},{"id":"net-once","op":"eq","terms":[{"coefficient":1,"field":"net","step":"charge"}],"value":1,"when":"terminal"}],"schema_version":1,"steps":[{"depends_on":[],"id":"charge","label":"Charge","protocol":"retry"}],"title":"Duplicate Charge"},"witnesses":[{"actions":[{"kind":"start","step":"charge"},{"kind":"effect","step":"charge"},{"kind":"checkpoint","step":"charge"},{"kind":"finish","step":"charge"}],"frames":[{"action":null,"index":0,"state":{"active":null,"applied":{"charge":0},"crashes":0,"done":[],"phase":"idle","reversed":{"charge":0}},"violations":[]},{"action":{"kind":"start","step":"charge"},"index":1,"state":{"active":"charge","applied":{"charge":0},"crashes":0,"done":[],"phase":"before","reversed":{"charge":0}},"violations":[]},{"action":{"kind":"effect","step":"charge"},"index":2,"state":{"active":"charge","applied":{"charge":1},"crashes":0,"done":[],"phase":"effected","reversed":{"charge":0}},"violations":[]},{"action":{"kind":"checkpoint","step":"charge"},"index":3,"state":{"active":"charge","applied":{"charge":1},"crashes":0,"done":["charge"],"phase":"both","reversed":{"charge":0}},"violations":[]},{"action":{"kind":"finish","step":"charge"},"index":4,"state":{"active":null,"applied":{"charge":1},"crashes":0,"done":["charge"],"phase":"idle","reversed":{"charge":0}},"violations":[]}],"labels":["first terminal"]},{"actions":[{"kind":"start","step":"charge"},{"kind":"effect","step":"charge"},{"kind":"crash","step":"charge"},{"kind":"restart","step":null},{"kind":"start","step":"charge"},{"kind":"effect","step":"charge"}],"frames":[{"action":null,"index":0,"state":{"active":null,"applied":{"charge":0},"crashes":0,"done":[],"phase":"idle","reversed":{"charge":0}},"violations":[]},{"action":{"kind":"start","step":"charge"},"index":1,"state":{"active":"charge","applied":{"charge":0},"crashes":0,"done":[],"phase":"before","reversed":{"charge":0}},"violations":[]},{"action":{"kind":"effect","step":"charge"},"index":2,"state":{"active":"charge","applied":{"charge":1},"crashes":0,"done":[],"phase":"effected","reversed":{"charge":0}},"violations":[]},{"action":{"kind":"crash","step":"charge"},"index":3,"state":{"active":null,"applied":{"charge":1},"crashes":1,"done":[],"phase":"down","reversed":{"charge":0}},"violations":[]},{"action":{"kind":"restart","step":null},"index":4,"state":{"active":null,"applied":{"charge":1},"crashes":1,"done":[],"phase":"idle","reversed":{"charge":0}},"violations":[]},{"action":{"kind":"start","step":"charge"},"index":5,"state":{"active":"charge","applied":{"charge":1},"crashes":1,"done":[],"phase":"before","reversed":{"charge":0}},"violations":[]},{"action":{"kind":"effect","step":"charge"},"index":6,"state":{"active":"charge","applied":{"charge":2},"crashes":1,"done":[],"phase":"effected","reversed":{"charge":0}},"violations":["at-most-once"]}],"labels":["at-most-once"]},{"actions":[{"kind":"start","step":"charge"},{"kind":"effect","step":"charge"},{"kind":"crash","step":"charge"},{"kind":"restart","step":null},{"kind":"start","step":"charge"},{"kind":"effect","step":"charge"},{"kind":"checkpoint","step":"charge"},{"kind":"finish","step":"charge"}],"frames":[{"action":null,"index":0,"state":{"active":null,"applied":{"charge":0},"crashes":0,"done":[],"phase":"idle","reversed":{"charge":0}},"violations":[]},{"action":{"kind":"start","step":"charge"},"index":1,"state":{"active":"charge","applied":{"charge":0},"crashes":0,"done":[],"phase":"before","reversed":{"charge":0}},"violations":[]},{"action":{"kind":"effect","step":"charge"},"index":2,"state":{"active":"charge","applied":{"charge":1},"crashes":0,"done":[],"phase":"effected","reversed":{"charge":0}},"violations":[]},{"action":{"kind":"crash","step":"charge"},"index":3,"state":{"active":null,"applied":{"charge":1},"crashes":1,"done":[],"phase":"down","reversed":{"charge":0}},"violations":[]},{"action":{"kind":"restart","step":null},"index":4,"state":{"active":null,"applied":{"charge":1},"crashes":1,"done":[],"phase":"idle","reversed":{"charge":0}},"violations":[]},{"action":{"kind":"start","step":"charge"},"index":5,"state":{"active":"charge","applied":{"charge":1},"crashes":1,"done":[],"phase":"before","reversed":{"charge":0}},"violations":[]},{"action":{"kind":"effect","step":"charge"},"index":6,"state":{"active":"charge","applied":{"charge":2},"crashes":1,"done":[],"phase":"effected","reversed":{"charge":0}},"violations":["at-most-once"]},{"action":{"kind":"checkpoint","step":"charge"},"index":7,"state":{"active":"charge","applied":{"charge":2},"crashes":1,"done":["charge"],"phase":"both","reversed":{"charge":0}},"violations":["at-most-once"]},{"action":{"kind":"finish","step":"charge"},"index":8,"state":{"active":null,"applied":{"charge":2},"crashes":1,"done":["charge"],"phase":"idle","reversed":{"charge":0}},"violations":["at-most-once","net-once"]}],"labels":["net-once"]}]}</script>
+<script>
+"use strict";
+(() => {
+const data = JSON.parse(document.getElementById("payload").textContent);
+const byId = id => document.getElementById(id);
+const put = (id, value) => { byId(id).textContent = String(value); };
+const make = (tag, text) => { const node = document.createElement(tag); node.textContent = text; return node; };
+put("title", data.scenario.title);
+put("summary", `${data.audit.verdict}; complete=${data.audit.complete}; states=${data.audit.states}; edges=${data.audit.edges}; crashes≤${data.audit.max_crashes}`);
+put("status", data.audit.complete ? "Bounded exploration complete." : `Incomplete at ${data.audit.limit} cap; no global safety conclusion.`);
+const workflow = byId("workflow");
+for (const step of data.scenario.steps) {
+  const item = make("li", `${step.label} — ${step.protocol}`);
+  workflow.appendChild(item);
+}
+put("dependencies", data.scenario.steps.map(step => `${step.id} depends on ${step.depends_on.join(", ") || "none"}`).join(" · "));
+const ruleList = byId("rules");
+for (const rule of data.audit.rules) {
+  ruleList.appendChild(make("li", `${rule.id} (${rule.when}): ${rule.violating_states} violating states`));
+}
+const select = byId("witness");
+for (let index = 0; index < data.witnesses.length; index += 1) {
+  const option = make("option", data.witnesses[index].labels.join(", "));
+  option.value = String(index);
+  select.appendChild(option);
+}
+const range = byId("position");
+let current = 0;
+function show() {
+  const witness = data.witnesses[Number(select.value)];
+  if (!witness) {
+    put("action", "No witness available.");
+    put("frame-status", data.audit.first_terminal ? "Terminal witness unavailable." : "No terminal or rule witness was observed.");
+    byId("steps").replaceChildren();
+    range.max = "0"; range.value = "0";
+    return;
+  }
+  const frame = witness.frames[current];
+  range.max = String(witness.frames.length - 1);
+  range.value = String(current);
+  put("action", frame.action ? `${frame.action.kind}(${frame.action.step || "—"})` : "Initial state");
+  put("frame-status", `phase=${frame.state.phase}; active=${frame.state.active || "none"}; crashes=${frame.state.crashes}; violations=${frame.violations.join(", ") || "none"}; ${frame.index === witness.frames.length - 1 && data.audit.first_terminal && frame.state.phase === "idle" && frame.state.done.length === data.scenario.steps.length ? "terminal" : "nonterminal"}`);
+  const body = byId("steps");
+  body.replaceChildren();
+  for (const step of data.scenario.steps) {
+    const row = document.createElement("tr");
+    const name = make("th", step.label);
+    name.scope = "row";
+    row.appendChild(name);
+    const values = [frame.state.done.includes(step.id) ? "yes" : "no", frame.state.applied[step.id], frame.state.reversed[step.id], frame.state.applied[step.id] - frame.state.reversed[step.id]];
+    for (const value of values) row.appendChild(make("td", String(value)));
+    body.appendChild(row);
+  }
+}
+select.addEventListener("change", () => { current = 0; show(); });
+range.addEventListener("input", () => { current = Number(range.value); show(); });
+byId("previous").addEventListener("click", () => { current = Math.max(0, current - 1); show(); });
+byId("next").addEventListener("click", () => { const witness = data.witnesses[Number(select.value)]; current = Math.min(witness ? witness.frames.length - 1 : 0, current + 1); show(); });
+byId("reset").addEventListener("click", () => { current = 0; show(); });
+show();
+})();
+</script></body></html>
