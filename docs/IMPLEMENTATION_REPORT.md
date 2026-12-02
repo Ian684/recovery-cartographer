@@ -34,7 +34,12 @@ The test module reads the normative acceptance catalogue and creates a dedicated
 
 ## Hosted CI and repository settings
 
-The workflow defines six jobs (Ubuntu, Windows, macOS × Python 3.10 and 3.13), with `fail-fast: false` and read-only contents permission. Hosted run IDs, commit, job conclusions, repository metadata read-back, and automatic branch deletion setting are recorded only after observed GitHub results are available. No remote pass is inferred from local tests.
+The workflow defines six jobs (Ubuntu, Windows, macOS × Python 3.10 and 3.13), with `fail-fast: false` and read-only contents permission.
+
+- Initial hosted run [46893806262](https://github.com/Ian684/recovery-cartographer/actions/runs/46893806262), commit `d1c92baad182190cc42108f10a83a816e2016fd8`: Ubuntu 3.10/3.13 and macOS 3.10/3.13 passed all steps. Windows 3.10/3.13 failed in the unit step on CRLF version output and platform-default report decoding; subsequent compile and manifest steps were skipped on those two jobs.
+- Corrected both Windows-specific issues in commit `f274bb9fc247527eee90697d06eaaa4b38264cb0`; local 240-test suite, compile, and immutable verification pass on this commit.
+- Push run [46894157078](https://github.com/Ian684/recovery-cartographer/actions/runs/46894157078) for the correction is `action_required` with no jobs/logs. The PR-triggered run [46893849619](https://github.com/Ian684/recovery-cartographer/actions/runs/46893849619) is also `action_required`. Updated six-environment hosted results are therefore blocked on GitHub workflow approval; no extra permission was requested, and local success is not presented as remote verification.
+- Repository description and all ten requested topics were read back successfully. Automatic deletion of merged head branches is enabled. The single PR remains open and unmerged.
 
 ## Explicit limitations
 
