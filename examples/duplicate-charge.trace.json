@@ -1,0 +1,43 @@
+{
+  "actions": [
+    {
+      "kind": "start",
+      "step": "charge"
+    },
+    {
+      "kind": "effect",
+      "step": "charge"
+    },
+    {
+      "kind": "crash",
+      "step": "charge"
+    },
+    {
+      "kind": "restart",
+      "step": null
+    },
+    {
+      "kind": "start",
+      "step": "charge"
+    },
+    {
+      "kind": "effect",
+      "step": "charge"
+    }
+  ],
+  "final_state": {
+    "active": "charge",
+    "applied": {
+      "charge": 2
+    },
+    "crashes": 1,
+    "done": [],
+    "phase": "effected",
+    "reversed": {
+      "charge": 0
+    }
+  },
+  "scenario": "duplicate-charge",
+  "scenario_digest": "2f83aa4e9aa2f7d2643c329e8741313bf145cd2d1e0936f205071cd19da05719",
+  "schema_version": 1
+}

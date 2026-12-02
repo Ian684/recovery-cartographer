@@ -1,0 +1,26 @@
+{
+  "environment": {
+    "platform": "Linux-6.12.115-adc.6-x86_64-with-glibc2.39",
+    "python": "3.12.3"
+  },
+  "elapsed_seconds": {
+    "medium": 0.004201,
+    "small": 0.000628
+  },
+  "measurements": {
+    "medium": {
+      "complete": true,
+      "edges": 597,
+      "runs": 5,
+      "states": 449,
+      "steps": 5
+    },
+    "small": {
+      "complete": true,
+      "edges": 88,
+      "runs": 5,
+      "states": 73,
+      "steps": 3
+    }
+  }
+}

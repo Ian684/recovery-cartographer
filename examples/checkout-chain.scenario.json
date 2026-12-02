@@ -1,0 +1,58 @@
+{
+  "id": "checkout-chain",
+  "max_crashes": 1,
+  "rules": [
+    {
+      "id": "charge-once",
+      "op": "eq",
+      "terms": [
+        {
+          "coefficient": 1,
+          "field": "net",
+          "step": "charge"
+        }
+      ],
+      "value": 1,
+      "when": "terminal"
+    },
+    {
+      "id": "notice-once",
+      "op": "le",
+      "terms": [
+        {
+          "coefficient": 1,
+          "field": "applied",
+          "step": "notify"
+        }
+      ],
+      "value": 1,
+      "when": "always"
+    }
+  ],
+  "schema_version": 1,
+  "steps": [
+    {
+      "depends_on": [],
+      "id": "order",
+      "label": "Order",
+      "protocol": "atomic"
+    },
+    {
+      "depends_on": [
+        "order"
+      ],
+      "id": "charge",
+      "label": "Charge",
+      "protocol": "dedup"
+    },
+    {
+      "depends_on": [
+        "charge"
+      ],
+      "id": "notify",
+      "label": "Notify",
+      "protocol": "retry"
+    }
+  ],
+  "title": "Checkout Chain"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "compensation-net-only",
+  "max_crashes": 1,
+  "rules": [
+    {
+      "id": "net-once",
+      "op": "eq",
+      "terms": [
+        {
+          "coefficient": 1,
+          "field": "net",
+          "step": "charge"
+        }
+      ],
+      "value": 1,
+      "when": "terminal"
+    }
+  ],
+  "schema_version": 1,
+  "steps": [
+    {
+      "depends_on": [],
+      "id": "charge",
+      "label": "Charge",
+      "protocol": "compensate"
+    }
+  ],
+  "title": "Compensation Net Only"
+}
